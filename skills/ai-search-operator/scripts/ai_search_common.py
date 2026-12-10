@@ -41,7 +41,7 @@ STAGES = ("認知", "比較", "購入", "サポート")
 BRANDED_VALUES = ("指名", "非指名")
 ENTITY_KINDS = ("own", "competitor")
 # 回答の状態。空のときは normalize_observations.py が回答の有無から決める
-STATUS_VALUES = ("", "記録済み", "AI の回答なし", "回答拒否", "エラー", "未記入")
+STATUS_VALUES = ("", "記録済み", "AI の回答なし", "回答拒否", "エラー", "未記入", "聞き返しのみ")
 # 出典の状態。空のときは URL の有無から決める
 SOURCES_STATUS_VALUES = ("", "記録済み", "なし", "不明")
 

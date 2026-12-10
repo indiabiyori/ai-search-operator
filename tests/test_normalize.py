@@ -453,6 +453,17 @@ class ProcessAnswerTest(TempDirCase):
         self.assertEqual(row["valid_mention"], 1)
         self.assertEqual(warnings, [])
 
+    def test_clarifying_question_only(self):
+        row, _, warnings = self.process(answer_text(
+            meta={"status": "聞き返し のみ", "service": "muse", "surface": "app", "login": "あり"},
+            answer="どの地域でお探しですか。予算も教えてください。", sources=""),
+            rel="answers/2026-10-01/muse/P001-1.md")
+        self.assertEqual(row["status"], "聞き返しのみ")
+        self.assertEqual(row["valid_mention"], 0)
+        self.assertEqual(row["valid_citation"], 0)
+        self.assertEqual(row["exclusion_reason"], "status が 聞き返しのみ")
+        self.assertEqual(warnings, [])
+
     def test_recorded_but_empty_answer(self):
         row, _, _ = self.process(answer_text(meta={"status": "記録済み"}, answer="  ", sources=""))
         self.assertEqual(row["valid_mention"], 0)

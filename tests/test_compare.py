@@ -518,6 +518,7 @@ class MetricValueTest(unittest.TestCase):
         self.assertEqual(compare.metric_value(obs_row(status="AI の回答なし", valid_mention="0"), "display"), 0)
         self.assertIsNone(compare.metric_value(obs_row(status="未記入", valid_mention="0"), "display"))
         self.assertIsNone(compare.metric_value(obs_row(status="エラー", valid_mention="0"), "display"))
+        self.assertIsNone(compare.metric_value(obs_row(status="聞き返しのみ", valid_mention="0"), "display"))
 
 
 class PerPromptTest(unittest.TestCase):

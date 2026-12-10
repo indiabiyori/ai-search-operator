@@ -73,7 +73,7 @@ The skill does not support observing Perplexity's consumer interface, even by ha
 
 ## Tests
 
-The 686 tests passed on macOS with Python 3.9.6 (`/usr/bin/python3`) and 3.13.13 (2026-12-10; the 684 tests of 1.0.0 also passed on 3.9.25, 3.11.15, and 3.14.7 on 2026-09-27), except for one test that is skipped on macOS because it needs a file name that APFS cannot create. GitHub Actions runs the same tests on Ubuntu 24.04 with Python 3.9 and 3.13 on every push to main and every pull request. Python 3.10, 3.12, and Windows have not been tested. See [tests/README.md](tests/README.md) (in Japanese) for how to run them.
+The 687 tests passed on macOS with Python 3.9.6 (`/usr/bin/python3`) and 3.13.13 (2026-12-10; the 684 tests of 1.0.0 also passed on 3.9.25, 3.11.15, and 3.14.7 on 2026-09-27), except for one test that is skipped on macOS because it needs a file name that APFS cannot create. GitHub Actions runs the same tests on Ubuntu 24.04 with Python 3.9 and 3.13 on every push to main and every pull request. Python 3.10, 3.12, and Windows have not been tested. See [tests/README.md](tests/README.md) (in Japanese) for how to run them.
 
 ### Evals
 
