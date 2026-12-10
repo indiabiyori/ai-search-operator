@@ -63,7 +63,7 @@ AI サービスに同じ条件で繰り返し尋ね、回答の原文を1回答1
 | Gemini（`gemini`） | `なし`（使えなければ `あり（記憶オフ）`） | ログインするなら一時チャット | `自動` | [services/gemini.md](services/gemini.md) |
 | Google の AI モード（`google-ai-mode`）、Google の AI による概要（`google-aio`） | `なし` | ブラウザのプライベート ウィンドウを尋ねるたびに開き直す | `検索あり` | [services/google-ai.md](services/google-ai.md) |
 | Copilot（`copilot`） | `あり（記憶オフ）` | 「保存されたメモリ」と「One shared experience」をオフ | `自動` | [services/copilot.md](services/copilot.md) |
-| Muse（`muse`） | `あり`（観測専用のアカウント） | 切る設定がない。コネクターをつながず、尋ねる日の前後に記憶の中身を確かめる | `自動` | [services/muse.md](services/muse.md)（2026-12-10 に確認） |
+| Muse（`muse`） | `あり`（観測専用のアカウント） | 切る設定は公式資料で確認できない。コネクターをつながず、尋ねる日の前後に記憶の中身を確かめる。現状の把握にだけ使い、確認的な判定には使わない | `自動` | [services/muse.md](services/muse.md)（2026-12-10 に確認） |
 | Perplexity（`perplexity`） | 非対応。一般向けの画面での観測は、手動でもしない | — | — | [services/perplexity.md](services/perplexity.md)（非対応の理由と規約の要点） |
 
 サービスごとのファイルには、公式資料で確認できたこと（規約の要点を含む）、観測するときの手順、最初の観測で確かめること、資料の4つが、この順で入っている。初めて観測するサービスでは、1ラウンド目の前に「最初の観測で確かめること」を画面で確かめ、結果と確かめた日を brief.md の「観測の条件の決まり」に書く。画面と仕様はよく変わるので、確認日から3か月以上たっていたら、各社のヘルプで確かめ直す。
