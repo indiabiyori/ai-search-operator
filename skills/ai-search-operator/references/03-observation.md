@@ -276,7 +276,7 @@ observations.csv の `exclusion_reason` には、回答を言及率や引用率�
 
 - 規約: サービスごとのファイル（`services/`）の「規約の要点」のとおり、ChatGPT、Claude、Copilot は、自動の手段（ボット、スクレイパー、プログラム）による取得やアクセスを利用規約で禁じている。Google は、robots.txt などに反する自動化された手段でのアクセスを禁じており、www.google.com の robots.txt は `/search` を、gemini.google.com の robots.txt は `/app/` と `/chat/` を拒否している。Google 検索への自動のクエリは、スパムに関するポリシーの機械生成トラフィックにも当たる。Perplexity の一般向けの利用規約は手作業による監視・収集も禁じているので、このスキルは手動の観測にも使わない（[services/perplexity.md](services/perplexity.md)）。
 - 再現性: 自動操作で取った回答が、人が画面で見る回答と同じになる保証はない。ログイン状態、パーソナライズ、表示の形が変わりうる。
-- API による自動の収集は v1.0.0 の範囲外。回答ファイルの `surface` に `api` を用意しているのは、将来 API の結果も同じ CSV に入れられるようにするため。
+- API による自動の収集は、このスキルの範囲外。`surface` が `api` の組（`claude / api`）を、GitHub Actions で定期的に自動で収集する仕組みは、スキル `ai-search-automation` が受け持つ（導入・パイロット・更新・停止）。回答ファイルの形式は、このスキルと同じ。`claude / api` は、画面の組とは別の条件として集計し、合算しない（鉄則3）。集計と正誤の判定は、このスキルの手順で、人が行う。
 
 ## 4. そのまま使えるプロンプト
 

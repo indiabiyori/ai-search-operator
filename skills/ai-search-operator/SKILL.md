@@ -29,6 +29,7 @@ description: "日本語サイト・ブランドが AI 検索でどう扱われ�
 | 施策の効果を確かめたい | [references/06-experiments.md](references/06-experiments.md) | scripts/compare_runs.py, templates/experiment.md |
 | Search Console・Bing・GA4 の AI 関連のデータ | [references/07-platform-reports.md](references/07-platform-reports.md) | —（画面とエクスポートを手で読む） |
 | 優先順位付け、操作に当たるおそれのある依頼、seo-operator との分担 | [references/00-principles.md](references/00-principles.md) | — |
+| `claude / api` の観測を、GitHub Actions で定期的に自動実行したい、他のサイトへ導入したい | このスキルでは行わない。スキル `ai-search-automation` を使う | 集計と判定は、このスキルの手順 |
 
 - 複数の行に当てはまるときは、依頼の主目的に最も近いファイルを先に読み、ほかのファイルは必要な節だけ読む。
 - プロンプトの言い回しごとのページの量産、AI に向けた隠しテキストや指示の埋め込み、言及・レビューの購入など、操作に当たるおそれがある依頼は、主目的にかかわらず 00-principles.md を読む。
