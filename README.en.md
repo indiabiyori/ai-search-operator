@@ -6,7 +6,7 @@
 
 An Agent Skill for tracking how a Japanese-language brand or site appears in AI search, with Claude Code. You ask ChatGPT, Google AI Mode, and similar services the same questions under the same conditions and paste each answer into a file; the scripts count mentions (your name appears in the answer) and citations (your pages appear as sources), and judge whether a change made a difference. Its first rule is never to make up numbers: without recorded answers it reports no rates, and when too few prompts moved it returns "undecidable" instead of calling an improvement. I built it for my own use and am publishing it as is.
 
-It covers ChatGPT, Claude, Gemini, Copilot, and Google AI Overviews / AI Mode; Perplexity is not supported because of its terms of service (see below). Everything in the skill is written in Japanese: SKILL.md, the playbooks, the templates, and the scripts' help and messages. The full guide is the Japanese [README.md](README.md).
+It covers ChatGPT, Claude, Gemini, Copilot, Meta Muse, and Google AI Overviews / AI Mode; Perplexity is not supported because of its terms of service (see below). Everything in the skill is written in Japanese: SKILL.md, the playbooks, the templates, and the scripts' help and messages. The full guide is the Japanese [README.md](README.md).
 
 ## What it does
 
@@ -67,13 +67,13 @@ The time per record depends on the service and the length of the answer, so the 
 
 ## Terms of service
 
-The skill never automates or scrapes AI services. The terms for the consumer services of ChatGPT, Claude, and Copilot prohibit automated collection (APIs have separate terms, not covered here), and Google prohibits automated access that violates its robots.txt (checked 2026-09-26).
+The skill never automates or scrapes AI services. The terms for the consumer services of ChatGPT, Claude, and Copilot prohibit automated collection (APIs have separate terms, not covered here), and Google prohibits automated access that violates its robots.txt (checked 2026-09-26). Meta's Muse supplemental terms prohibit collecting data or content in bulk or at scale and building datasets from it, without defining a threshold, so keep manual rounds small (checked 2026-12-10).
 
 The skill does not support observing Perplexity's consumer interface, even by hand. Perplexity's [Terms of Service](https://www.perplexity.ai/hub/legal/terms-of-service) (Japanese version, last updated 2026-01-23) limit use to personal, non-commercial purposes (5.1), prohibit monitoring, extracting, copying, or collecting the service by automated means or by manual processes for the same purpose (5.2(i)), and prohibit copying information obtained through the service (5.2(a)). These terms do not apply to the [Perplexity API](https://www.perplexity.ai/hub/legal/perplexity-api-terms-of-service) or [Perplexity Pro for Enterprise](https://www.perplexity.ai/hub/legal/enterprise-terms-of-service), which have their own terms; if you use those, or have Perplexity's written permission, check their conditions yourself. The service value `perplexity` is kept only so that answer files already recorded can still be read. This is a summary of the terms, not legal advice; ask a legal professional whether your use complies (checked 2026-09-27).
 
 ## Tests
 
-The 684 tests passed on macOS with Python 3.9.6 (`/usr/bin/python3`), 3.9.25, 3.11.15, 3.13.13, and 3.14.7 (2026-09-27), except for one test that is skipped on macOS because it needs a file name that APFS cannot create. GitHub Actions runs the same tests on Ubuntu 24.04 with Python 3.9 and 3.13 on every push to main and every pull request. Python 3.10, 3.12, and Windows have not been tested. See [tests/README.md](tests/README.md) (in Japanese) for how to run them.
+The 686 tests passed on macOS with Python 3.9.6 (`/usr/bin/python3`) and 3.13.13 (2026-12-10; the 684 tests of 1.0.0 also passed on 3.9.25, 3.11.15, and 3.14.7 on 2026-09-27), except for one test that is skipped on macOS because it needs a file name that APFS cannot create. GitHub Actions runs the same tests on Ubuntu 24.04 with Python 3.9 and 3.13 on every push to main and every pull request. Python 3.10, 3.12, and Windows have not been tested. See [tests/README.md](tests/README.md) (in Japanese) for how to run them.
 
 ### Evals
 
@@ -109,4 +109,4 @@ Triggering worked as intended: the skill was invoked in all 6 runs of the three 
 
 MIT (see [LICENSE](LICENSE)). Statements about each company's specifications and terms in the playbooks and in `data/ai-crawlers.csv` summarize their official documentation, with source URLs and check dates. [Google Search Central documentation](https://developers.google.com/search/docs) is published by Google under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with code samples under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 
-Version 1.0.0 (last updated 2026-09-27).
+Version 1.1.0 (last updated 2026-12-10).

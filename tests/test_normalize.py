@@ -446,6 +446,13 @@ class ProcessAnswerTest(TempDirCase):
         self.assertEqual(row["login"], "あり（記憶オフ）")
         self.assertEqual(warnings, [])
 
+    def test_muse_service_is_accepted(self):
+        row, _, warnings = self.process(answer_text(meta={"service": "Muse", "surface": "app", "login": "あり"}),
+                                        rel="answers/2026-10-01/muse/P001-1.md")
+        self.assertEqual(row["service"], "muse")
+        self.assertEqual(row["valid_mention"], 1)
+        self.assertEqual(warnings, [])
+
     def test_recorded_but_empty_answer(self):
         row, _, _ = self.process(answer_text(meta={"status": "記録済み"}, answer="  ", sources=""))
         self.assertEqual(row["valid_mention"], 0)

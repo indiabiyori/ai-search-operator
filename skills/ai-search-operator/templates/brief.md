@@ -59,7 +59,7 @@ seo-operator の `seo/site-brief.md`: [要追加: あり（最終更新日 YYYY-
 | [要追加: 例 google-ai-mode] | web | なし | [要追加: モード] | JP | ja | [要追加: 備考] |
 
 - 記入ガイド: 1行が集計の1組になる。surface・login・region・language の値は既定（web、なし、JP、ja）を入れてある。変えるなら書き換える。
-- service の値は `chatgpt` / `claude` / `gemini` / `copilot` / `google-ai-mode` / `google-aio`、surface は `web` / `app` / `api`、login は `なし` / `あり（記憶オフ）` / `あり` のどれか。`perplexity` は、既存の回答ファイルを読むために残してある値で、一般向けの画面での新しい観測には使わない（下の「観測しないサービスと理由」）。
+- service の値は `chatgpt` / `claude` / `gemini` / `copilot` / `google-ai-mode` / `google-aio` / `muse`、surface は `web` / `app` / `api`、login は `なし` / `あり（記憶オフ）` / `あり` のどれか。`perplexity` は、既存の回答ファイルを読むために残してある値で、一般向けの画面での新しい観測には使わない（下の「観測しないサービスと理由」）。
 - login と mode は、`references/03-observation.md` の「サービスごとの既定の案」から選ぶ。案のもとにした公式資料と確認日は、`references/services/` のサービスごとのファイルにある。
 - mode の欄には、回答ファイルの `mode` に書く文字列をそのまま書く。ラウンドの前に決め、以後変えない（書き方は `references/03-observation.md` の「ラウンドの決まり」）。
 - 備考には、表示されたモデル名やモードの名前を書く。サービスごとのファイルの「観測するときの手順」が brief.md に書くよう求めていること（どの画面で尋ねたか、など）も、ここに書く。プロンプトに検索を指示する文を足したなら、その文をそのまま書き、全回答で同じ文を使う（`mode` は `検索指示あり`）。

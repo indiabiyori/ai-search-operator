@@ -200,6 +200,11 @@ class PlanRoundTest(WorkspaceCase):
         self.assertEqual((meta["surface"], meta["login"], meta["region"], meta["language"]),
                          ("app", "あり（記憶オフ）", "US", "en"))
 
+    def test_muse_service(self):
+        plan = new_round.plan_round(self.load_prompts(), "2026-10-01", ["muse"], 1, ["P001"], surface="app", login="あり")
+        self.assertEqual([rel for rel, _meta in plan], ["answers/2026-10-01/muse/P001-1.md"])
+        self.assertEqual((plan[0][1]["service"], plan[0][1]["surface"], plan[0][1]["login"]), ("muse", "app", "あり"))
+
     def test_observed_at_empty_when_round_is_not_a_date(self):
         for round_name in ("R1", "2026-13-01", "2026-10-01b"):
             plan = new_round.plan_round(self.load_prompts(), round_name, ["chatgpt"], 1, ["P001"])

@@ -30,9 +30,9 @@ import sys
 import unicodedata
 from fractions import Fraction
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
-SERVICES = ("chatgpt", "claude", "perplexity", "gemini", "copilot", "google-ai-mode", "google-aio")
+SERVICES = ("chatgpt", "claude", "perplexity", "gemini", "copilot", "google-ai-mode", "google-aio", "muse")
 SURFACES = ("web", "app", "api")
 LOGINS = ("なし", "あり（記憶オフ）", "あり")
 ACCURACY_VALUES = ("未確認", "誤りなし", "誤りあり", "該当なし")

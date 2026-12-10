@@ -163,7 +163,7 @@ python3 <スキルのディレクトリ>/scripts/compare_runs.py --before 2026-1
 - Google: AI による概要・AI モードにリンクが出るには、ページがインデックスに登録され、スニペットを表示できる必要がある。プレビュー コントロールのトラブルシューティングの節には、ページの更新頻度の判断に応じて、クロールに「数日から数か月かかる場合があります」とある（[AI 機能とウェブサイト](https://developers.google.com/search/docs/appearance/ai-features?hl=ja)、日本語版の最終更新日 2025-12-31。英語版は 2025-12-10）。再クロールのリクエストの説明では「数日から数週間」とある（[Google に再クロールをリクエストする](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl?hl=ja)、日本語版の最終更新日 2025-12-31）。
 - Google の生成 AI 機能向けの最適化ガイド: 変更が表示に反映されるまでの期間は書かれていない（[Google 検索の生成 AI 機能向けにウェブサイトを最適化する](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=ja)、日本語版の最終更新日 2026-09-23。英語版は 2026-07-10）。
 - OpenAI: 検索結果（OAI-SearchBot の設定）については、robots.txt を更新してから OpenAI のシステムが対応するまで約24時間かかることがある、とある（[Overview of OpenAI Crawlers](https://developers.openai.com/api/docs/bots)）。学習用の GPTBot には、期間の記述がない。OAI-SearchBot の許可・拒否を変える実験の目安にはなるが、GPTBot の実験には当てはまらない。ページの内容の変更が回答に届くまでの期間でもない。
-- Claude、Gemini、Copilot: ページの変更が回答に届くまでの期間を書いた公式資料は、確認できていない。
+- Claude、Gemini、Copilot: ページの変更が回答に届くまでの期間を書いた公式資料は、確認できていない。Muse も同じ（2026-12-10 に確認）。
 
 このため、次のように進める。
 

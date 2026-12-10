@@ -63,6 +63,7 @@ AI サービスに同じ条件で繰り返し尋ね、回答の原文を1回答1
 | Gemini（`gemini`） | `なし`（使えなければ `あり（記憶オフ）`） | ログインするなら一時チャット | `自動` | [services/gemini.md](services/gemini.md) |
 | Google の AI モード（`google-ai-mode`）、Google の AI による概要（`google-aio`） | `なし` | ブラウザのプライベート ウィンドウを尋ねるたびに開き直す | `検索あり` | [services/google-ai.md](services/google-ai.md) |
 | Copilot（`copilot`） | `あり（記憶オフ）` | 「保存されたメモリ」と「One shared experience」をオフ | `自動` | [services/copilot.md](services/copilot.md) |
+| Muse（`muse`） | `あり`（観測専用のアカウント） | 切る設定がない。コネクターをつながず、尋ねる日の前後に記憶の中身を確かめる | `自動` | [services/muse.md](services/muse.md)（2026-12-10 に確認） |
 | Perplexity（`perplexity`） | 非対応。一般向けの画面での観測は、手動でもしない | — | — | [services/perplexity.md](services/perplexity.md)（非対応の理由と規約の要点） |
 
 サービスごとのファイルには、公式資料で確認できたこと（規約の要点を含む）、観測するときの手順、最初の観測で確かめること、資料の4つが、この順で入っている。初めて観測するサービスでは、1ラウンド目の前に「最初の観測で確かめること」を画面で確かめ、結果と確かめた日を brief.md の「観測の条件の決まり」に書く。画面と仕様はよく変わるので、確認日から3か月以上たっていたら、各社のヘルプで確かめ直す。
@@ -155,7 +156,7 @@ reviewed_by:
 | `round` | ラウンド名 | new_round.py |
 | `prompt_id`、`prompt` | prompts.csv の ID と質問文。AI には `prompt` の文をそのまま貼る。書き換えない | new_round.py |
 | `observed_at` | 尋ねた日時（`2026-10-01 14:05` の形）。日付は new_round.py が入れるので、時刻を足し、別の日なら日付も直す。`2026/10/01`、`2026-10-1`、`2026.10.01`、`2026年10月1日` も読み、observations.csv では `YYYY-MM-DD` の形にそろえて出す。有効な回答で日付を読めないと警告が出て、その回答は観測した日数の確認から外れる | new_round.py とユーザー |
-| `service` | `chatgpt` / `claude` / `perplexity` / `gemini` / `copilot` / `google-ai-mode` / `google-aio`。`perplexity` は、すでに記録した回答ファイルを読むために残している値で、新しい観測には使わない（[services/perplexity.md](services/perplexity.md)） | new_round.py |
+| `service` | `chatgpt` / `claude` / `perplexity` / `gemini` / `copilot` / `google-ai-mode` / `google-aio` / `muse`。`perplexity` は、すでに記録した回答ファイルを読むために残している値で、新しい観測には使わない（[services/perplexity.md](services/perplexity.md)） | new_round.py |
 | `surface` | `web`（ブラウザ）/ `app`（アプリ）/ `api` | new_round.py |
 | `mode` | ラウンドの前に決めた文字列（上の「ラウンドの決まり」） | new_round.py（`--mode`）かユーザー |
 | `login` | `なし` / `あり（記憶オフ）` / `あり`。実際の状態と違えば直す | new_round.py とユーザー |
@@ -274,7 +275,7 @@ observations.csv の `exclusion_reason` には、回答を言及率や引用率�
 
 このスキルは、AI サービスの画面の自動操作やスクレイピングで回答を集めない。ユーザーが画面で尋ね、回答を貼る。
 
-- 規約: サービスごとのファイル（`services/`）の「規約の要点」のとおり、ChatGPT、Claude、Copilot は、自動の手段（ボット、スクレイパー、プログラム）による取得やアクセスを利用規約で禁じている。Google は、robots.txt などに反する自動化された手段でのアクセスを禁じており、www.google.com の robots.txt は `/search` を、gemini.google.com の robots.txt は `/app/` と `/chat/` を拒否している。Google 検索への自動のクエリは、スパムに関するポリシーの機械生成トラフィックにも当たる。Perplexity の一般向けの利用規約は手作業による監視・収集も禁じているので、このスキルは手動の観測にも使わない（[services/perplexity.md](services/perplexity.md)）。
+- 規約: サービスごとのファイル（`services/`）の「規約の要点」のとおり、ChatGPT、Claude、Copilot は、自動の手段（ボット、スクレイパー、プログラム）による取得やアクセスを利用規約で禁じている。Google は、robots.txt などに反する自動化された手段でのアクセスを禁じており、www.google.com の robots.txt は `/search` を、gemini.google.com の robots.txt は `/app/` と `/chat/` を拒否している。Google 検索への自動のクエリは、スパムに関するポリシーの機械生成トラフィックにも当たる。Muse の補足条項は、データやコンテンツを一括または大規模に収集することと、そうして取ったデータからデータセットを作ることを禁じている（[services/muse.md](services/muse.md)）。Perplexity の一般向けの利用規約は手作業による監視・収集も禁じているので、このスキルは手動の観測にも使わない（[services/perplexity.md](services/perplexity.md)）。
 - 再現性: 自動操作で取った回答が、人が画面で見る回答と同じになる保証はない。ログイン状態、パーソナライズ、表示の形が変わりうる。
 - API による自動の収集は、このスキルの範囲外。`surface` が `api` の組（`claude / api`）を、GitHub Actions で定期的に自動で収集する仕組みは、スキル `ai-search-automation` が受け持つ（導入・パイロット・更新・停止）。回答ファイルの形式は、このスキルと同じ。`claude / api` は、画面の組とは別の条件として集計し、合算しない（鉄則3）。集計と正誤の判定は、このスキルの手順で、人が行う。
 

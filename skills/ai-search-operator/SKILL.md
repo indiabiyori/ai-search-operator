@@ -1,6 +1,6 @@
 ---
 name: ai-search-operator
-description: "日本語サイト・ブランドが AI 検索でどう扱われているかを観測し、改善を実験で確かめるスキル。ChatGPT・Claude・Gemini・Copilot・Google の AI による概要と AI モードで、自社の言及・引用、回答の正確さ、競合との引用の差を調べるとき、AI クローラー（GPTBot・ClaudeBot など）の許可・拒否を決めるとき、Search Console の生成 AI パフォーマンス レポートや Bing の AI Performance を読むときに使う。キーワード調査・検索順位・サイト監査・記事の執筆など通常の SEO には使わない（seo-operator の担当）。English: Observe how Japanese brands are mentioned, cited, and described in AI search, and decide AI crawler policy. Not for regular SEO (use seo-operator)."
+description: "日本語サイト・ブランドが AI 検索でどう扱われているかを観測し、改善を実験で確かめるスキル。ChatGPT・Claude・Gemini・Copilot・Meta の Muse・Google の AI による概要と AI モードで、自社の言及・引用、回答の正確さ、競合との引用の差を調べるとき、AI クローラー（GPTBot・ClaudeBot など）の許可・拒否を決めるとき、Search Console の生成 AI パフォーマンス レポートや Bing の AI Performance を読むときに使う。キーワード調査・検索順位・サイト監査・記事の執筆など通常の SEO には使わない（seo-operator の担当）。English: Observe how Japanese brands are mentioned, cited, and described in AI search, and decide AI crawler policy. Not for regular SEO (use seo-operator)."
 ---
 
 # ai-search-operator
